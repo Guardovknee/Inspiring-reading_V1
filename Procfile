@@ -1,0 +1,1 @@
+web: gunicorn с.wsgi --log-file -
