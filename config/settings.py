@@ -1,18 +1,15 @@
 """
-Django settings for reading_platform project.
+Django settings for students_portal project.
 """
 import os
 from pathlib import Path
-import dj_database_url
-from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-4$7w0j!h2m#8@l#u1ksdz+!2l)pd6z%$0u3@#9m@o*3m7v!9r0'
-DEBUG = False
+SECRET_KEY = 'django-insecure-custom-key-for-students-portal'
+DEBUG = True
 
-ALLOWED_HOSTS = ['*', "192.168.31.242"]
-CSRF_TRUSTED_ORIGINS = ['https://*.railway.app']
+ALLOWED_HOSTS = ['*']
 
 INSTALLED_APPS = [
     'jazzmin',
@@ -22,7 +19,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'core',
+    'portal',
 ]
 
 MIDDLEWARE = [
@@ -58,15 +55,10 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'easy_one',
-        'USER': 'postgres',
-        'PASSWORD': '268491',
-        'HOST': '127.0.0.1',
-        'PORT': '5432',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -74,50 +66,39 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = 'ru-ru'
-TIME_ZONE = 'Asia/Tashkent'
+TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [
-    BASE_DIR / "static",  # если у тебя есть папка project_root/static
+    BASE_DIR / "static",
 ]
-STATIC_ROOT = BASE_DIR / "staticfiles"  # для collectstatic
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Custom User Model
+AUTH_USER_MODEL = 'portal.User'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'login'
 LOGIN_URL = 'login'
 
-# --- JAZZMIN SETTINGS (Красивая админка) ---
+# Jazzmin settings
 JAZZMIN_SETTINGS = {
-    "site_title": "Inspring Admin",
-    "site_header": "Inspring Read",
-    "site_brand": "Inspring Read",
-    "welcome_sign": "Welcome to Inspring Read Admin",
-    "copyright": "Inspring Read Ltd",
-    "search_model": "auth.User",
+    "site_title": "Students Portal Admin",
+    "site_header": "Students Portal",
+    "site_brand": "Students Portal",
+    "welcome_sign": "Welcome to Students Portal Admin",
+    "copyright": "Students Portal Ltd",
+    "search_model": "portal.User",
     "topmenu_links": [
         {"name": "Dashboard", "url": "home", "permissions": ["auth.view_user"]},
     ],
     "show_sidebar": True,
     "navigation_expanded": True,
     "icons": {
-        "auth": "fas fa-users-cog",
-        "auth.user": "fas fa-user",
-        "auth.Group": "fas fa-users",
-        "core.ReadingExam": "fas fa-book-open",
-        "core.StudentResult": "fas fa-chart-line",
+        "portal.User": "fas fa-user",
+        "portal.Course": "fas fa-book",
     },
-    "default_icon_parents": "fas fa-chevron-circle-right",
-    "default_icon_children": "fas fa-circle",
-    "changeform_format": "horizontal_tabs",
-    "language_chooser": False,
-}
-
-JAZZMIN_UI_TWEAKS = {
-    "theme": "flatly", # Светлая, чистая тема
-    "navbar": "navbar-success navbar-dark", # Зеленая шапка
-    "sidebar": "sidebar-light-success", # Светлый сайдбар с зелеными акцентами
 }

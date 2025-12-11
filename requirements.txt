@@ -1,8 +1,5 @@
 Django>=4.2
 gunicorn
-psycopg2-binary
-dj-database-url
 whitenoise
 django-jazzmin
- git config --global user.name "GuardovKneee"
-git config --global user.email "a39307503@gmail.com"
+Pillow
